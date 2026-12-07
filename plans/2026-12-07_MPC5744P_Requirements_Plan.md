@@ -11,7 +11,7 @@ Source directory is `reqs/` as requested (the repo rule’s default `requirement
 - [x] Before any requirement file, copy this plan to plans/2026-12-07_MPC5744P_Requirements_Plan.md and commit that file alone.
 - [x] Add strictdoc.toml with sources in reqs/ and HTML in requirements_html/.
 - [x] Write OCD001 and SSS001–SSS007.
-- [ ] Write SRS001–SRS018 with SSS parents.
+- [x] Write SRS001–SRS018 with SSS parents.
 - [ ] Write IRS001–IRS005 with SRS or SSS parents.
 - [ ] Write STP001 and STD001–STD004.
 - [ ] Validate StrictDoc and generate HTML if strictdoc is installed. Do not add firmware or example build files.
