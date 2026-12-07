@@ -9,7 +9,7 @@ Source directory is `reqs/` as requested (the repo rule’s default `requirement
 ## Execution status
 
 - [x] Before any requirement file, copy this plan to plans/2026-12-07_MPC5744P_Requirements_Plan.md and commit that file alone.
-- [ ] Add strictdoc.toml with sources in reqs/ and HTML in requirements_html/.
+- [x] Add strictdoc.toml with sources in reqs/ and HTML in requirements_html/.
 - [ ] Write OCD001 and SSS001–SSS007.
 - [ ] Write SRS001–SRS018 with SSS parents.
 - [ ] Write IRS001–IRS005 with SRS or SSS parents.

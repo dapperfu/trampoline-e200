@@ -1,0 +1,6 @@
+[project]
+title = "trampoline-e200"
+include_doc_paths = [
+  "reqs/**",
+]
+html_assets_strictdoc_dir = "requirements_html"
