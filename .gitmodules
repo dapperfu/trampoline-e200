@@ -22,3 +22,6 @@
 [submodule "machines/cortex-m/tflite-micro"]
 	path = machines/cortex-m/tflite-micro
 	url = https://github.com/tensorflow/tflite-micro
+[submodule ".cursor/rules"]
+	path = .cursor/rules
+	url = https://github.com/dapperfu/cursor_rules.git
