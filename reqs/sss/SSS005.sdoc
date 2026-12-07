@@ -1,0 +1,49 @@
+[DOCUMENT]
+TITLE: System/Subsystem Specification SSS005
+VERSION: 1.0
+DATE: 2026-12-07
+
+[[SECTION]]
+TITLE: Scope
+
+[TEXT]
+STATEMENT: >>>
+This document is one system requirement for trampoline-e200 on the NXP DEVKIT-MPC5744P.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Referenced documents
+
+[TEXT]
+STATEMENT: >>>
+ISO 26262-6:2018 is the process obligation for software safety requirements, the safe state, the fault handling time, static resource allocation, and verification. Citing it does not claim conformance.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Requirements
+
+[REQUIREMENT]
+UID: SSS005
+TITLE: User RGB indication
+STATEMENT: >>>
+The user RGB LED shall blink red at 1 Hz, green at 2 Hz, and blue at 4 Hz.
+<<<
+COMMENT: >>>
+The three channels are independent. Duty cycle is allocated to the software requirements.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Notes
+
+[TEXT]
+STATEMENT: >>>
+ASIL D is the assigned classification of this development-board item. No vehicle hazard analysis and risk assessment exists for it. This document does not claim that the software is ISO 26262 compliant, certified, or that it has met ASIL D.
+<<<
+
+[[/SECTION]]
