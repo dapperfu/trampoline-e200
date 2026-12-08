@@ -10,7 +10,7 @@ Add a repository Makefile whose `all` target builds the host tools (goil, GTL, a
 - [x] Add the GTL host makefile (tracked as goil/galgas-sources/gtl-host.mk; GTL is a submodule)
 - [x] Add an all target to viper/Makefile that builds the existing ALL goal
 - [x] Add the root Makefile with all, install, clean, and all-examples
-- [ ] Build goil, viper, and GTL, install goil to ~/.local/bin, and run all-examples
+- [x] Build goil, viper, and GTL, install goil to ~/.local/bin, and run all-examples
 
 ## What is already there
 
