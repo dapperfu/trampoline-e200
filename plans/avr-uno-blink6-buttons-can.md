@@ -6,7 +6,7 @@ Out of scope for the e200 / DEVKIT-MPC5744P item. No StrictDoc changes and no ed
 
 - [x] Save this plan to plans/avr-uno-blink6-buttons-can.md and commit it.
 - [x] Add blink6_buttons.oil: 625 us Timer1 counter, blink alarm, cyclic SETEVENT, portb resource, extended button task.
-- [ ] Add blink6_buttons.c: LED shadow at blink6 rates, D2 sink, D3-D6 pull-ups, bit-field pack, WaitEvent transmit of ID 0x210.
+- [x] Add blink6_buttons.c: LED shadow at blink6 rates, D2 sink, D3-D6 pull-ups, bit-field pack, WaitEvent transmit of ID 0x210.
 - [ ] Add mcp2515.h and mcp2515.c: 500 kbit/s init, DLC 1 transmit, SPE cleared so D10-D13 return to GPIO.
 - [ ] Add button_status.dbc for ID 0x210 with four 1-bit signals and a 10 ms cycle time.
 - [ ] Add Makefile, CMakeLists.txt, and .gitignore, linking tpl_os_event_kernel.c.
