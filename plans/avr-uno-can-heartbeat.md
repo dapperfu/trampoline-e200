@@ -12,7 +12,7 @@ Out of scope for the e200 / DEVKIT-MPC5744P item. No StrictDoc changes and no ed
 - [x] Add CMakeLists.txt with the same sources, hex output, and flash target.
 - [x] Add the example README.
 - [x] Add .gitignore for goil output, build trees, and hex/elf/map.
-- [ ] Build can_heartbeat.hex when goil and avr-gcc are installed. Do not flash.
+- [x] Build can_heartbeat.hex when goil and avr-gcc are installed. Do not flash.
 
 ## Decisions
 
