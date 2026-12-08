@@ -5,6 +5,7 @@ ENUM [
   PIN2{ #include <sensibility.oil> },
   PIN3{ #include <sensibility.oil> },
   TIMER0_OVF, /*used in Arduino for micros(), millis(), ...*/
-  TIMER1_OVF, 
+  TIMER1_OVF,
+  TIMER1_COMPA, /* CTC compare match; blink6 uses this for a 15.625 ms tick */
   TIMER2_OVF 
 ] SOURCE;
