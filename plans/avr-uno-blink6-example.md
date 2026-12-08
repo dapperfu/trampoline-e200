@@ -41,7 +41,7 @@ That is the 32 Hz half-period. One autostart alarm with `ALARMTIME = 1` and `CYC
 
 One task, stack 256 bytes. Six stacks do not fit comfortably in the 2048-byte SRAM.
 
-`setup()` runs from `machines/avr/arduino/cores/arduino/main.cpp` before `StartOS`, with C linkage. It drives PB0-PB5 as outputs, leaves them low, and takes Timer1 off the PWM mode that `init()` sets. Compare-match interrupts stay masked until `StartOS` enables interrupts. `wiring.c` still calls `trampolineSystemCounter()` from Timer0; `blink6.c` provides an empty function so that ISR links without a second OSEK counter.
+`setup()` runs from `machines/avr/arduino/cores/arduino/main.cpp` before `StartOS`, with C linkage. It drives PB0-PB5 as outputs, leaves them low, and takes Timer1 off the PWM mode that `init()` sets. Compare-match interrupts stay masked until `StartOS` enables interrupts. The Uno target always includes `SystemCounter`. goil generates `trampolineSystemCounter()` for the Timer0 overflow in `wiring.c`. The LED alarm uses `blink_counter` on `TIMER1_COMPA`, not `SystemCounter`.
 
 ## Files
 

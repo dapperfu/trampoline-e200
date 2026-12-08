@@ -24,14 +24,6 @@
 #define BLINK6_BIT_D13 ((unsigned char)0x20U)
 
 /*
- * The Arduino core calls this from the Timer0 overflow ISR.
- * This example does not use that counter.
- */
-void trampolineSystemCounter(void)
-{
-}
-
-/*
  * Called by the Arduino main before StartOS. Interrupts are still off.
  * Timer1 is taken out of the PWM mode init() programs, then started.
  */
