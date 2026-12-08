@@ -1,0 +1,78 @@
+/*
+ * Six blink6 LEDs, four buttons, and one CAN status frame on an Arduino Uno.
+ * The Makefile and CMakeLists.txt in this directory run goil, then avr-gcc.
+ * BUILD is false so goil does not write those build files.
+ */
+
+OIL_VERSION = "2.5" : "blink6_buttons" ;
+
+CPU blink6_buttons {
+  OS config {
+    STATUS = EXTENDED;
+    SYSTEM_CALL = TRUE;
+    BUILD = FALSE;
+  };
+
+  APPMODE stdAppmode {};
+
+  COUNTER tick_counter {
+    SOURCE = TIMER1_COMPA;
+    TICKSPERBASE = 1;
+    MAXALLOWEDVALUE = 65535;
+    MINCYCLE = 1;
+  };
+
+  ALARM blink_alarm {
+    COUNTER = tick_counter;
+    ACTION = ACTIVATETASK {
+      TASK = blink6_task;
+    };
+    AUTOSTART = TRUE {
+      ALARMTIME = 25;
+      CYCLETIME = 25;
+      APPMODE = stdAppmode;
+    };
+  };
+
+  ALARM button_alarm {
+    COUNTER = tick_counter;
+    ACTION = SETEVENT {
+      TASK = button_task;
+      EVENT = button_status_event;
+    };
+    AUTOSTART = TRUE {
+      ALARMTIME = 16;
+      CYCLETIME = 16;
+      APPMODE = stdAppmode;
+    };
+  };
+
+  EVENT button_status_event {
+    MASK = AUTO;
+  };
+
+  RESOURCE portb {
+    RESOURCEPROPERTY = STANDARD;
+  };
+
+  TASK blink6_task {
+    PRIORITY = 2;
+    AUTOSTART = FALSE;
+    ACTIVATION = 1;
+    SCHEDULE = FULL;
+    STACKSIZE = 256;
+    RESOURCE = portb;
+  };
+
+  TASK button_task {
+    PRIORITY = 1;
+    AUTOSTART = TRUE {
+      APPMODE = stdAppmode;
+    };
+    ACTIVATION = 1;
+    SCHEDULE = FULL;
+    STACKSIZE = 512;
+    EVENT = button_status_event;
+    RESOURCE = portb;
+  };
+};
