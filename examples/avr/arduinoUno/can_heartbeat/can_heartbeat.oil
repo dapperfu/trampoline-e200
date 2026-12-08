@@ -1,0 +1,70 @@
+/*
+ * Two CAN heartbeats on an Arduino Uno through an MCP2515.
+ * The Makefile and CMakeLists.txt in this directory run goil, then avr-gcc.
+ * BUILD is false so goil does not write those build files.
+ */
+
+OIL_VERSION = "2.5" : "can_heartbeat" ;
+
+CPU can_heartbeat {
+  OS config {
+    STATUS = STANDARD;
+    SYSTEM_CALL = TRUE;
+    BUILD = FALSE;
+  };
+
+  APPMODE stdAppmode {};
+
+  COUNTER can_counter {
+    SOURCE = TIMER1_COMPA;
+    TICKSPERBASE = 1;
+    MAXALLOWEDVALUE = 65535;
+    MINCYCLE = 1;
+  };
+
+  ALARM can_uint8_alarm {
+    COUNTER = can_counter;
+    ACTION = ACTIVATETASK {
+      TASK = can_uint8_task;
+    };
+    AUTOSTART = TRUE {
+      ALARMTIME = 50;
+      CYCLETIME = 50;
+      APPMODE = stdAppmode;
+    };
+  };
+
+  ALARM can_uint16_alarm {
+    COUNTER = can_counter;
+    ACTION = ACTIVATETASK {
+      TASK = can_uint16_task;
+    };
+    AUTOSTART = TRUE {
+      ALARMTIME = 10;
+      CYCLETIME = 10;
+      APPMODE = stdAppmode;
+    };
+  };
+
+  RESOURCE can_spi {
+    RESOURCEPROPERTY = STANDARD;
+  };
+
+  TASK can_uint8_task {
+    PRIORITY = 1;
+    AUTOSTART = FALSE;
+    ACTIVATION = 1;
+    SCHEDULE = FULL;
+    STACKSIZE = 256;
+    RESOURCE = can_spi;
+  };
+
+  TASK can_uint16_task {
+    PRIORITY = 2;
+    AUTOSTART = FALSE;
+    ACTIVATION = 1;
+    SCHEDULE = FULL;
+    STACKSIZE = 256;
+    RESOURCE = can_spi;
+  };
+};
