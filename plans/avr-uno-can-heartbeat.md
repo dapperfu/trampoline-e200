@@ -8,7 +8,7 @@ Out of scope for the e200 / DEVKIT-MPC5744P item. No StrictDoc changes and no ed
 - [x] Add can_heartbeat.oil: Timer1 counter, 2 Hz and 10 Hz alarms, two tasks, can_spi resource.
 - [x] Add mcp2515.h and mcp2515.c: 8 MHz / 500 kbit/s init and one standard 8-byte transmit on TXB0.
 - [x] Add can_heartbeat.c: setup, uint8 task on ID 0x100, uint16 task on ID 0x101, counters advance even if transmit fails.
-- [ ] Add the hand-written Makefile: goil, avr-gcc, hex, make flash via avrdude.
+- [x] Add the hand-written Makefile: goil, avr-gcc, hex, make flash via avrdude.
 - [ ] Add CMakeLists.txt with the same sources, hex output, and flash target.
 - [ ] Add the example README.
 - [ ] Add .gitignore for goil output, build trees, and hex/elf/map.
