@@ -1,6 +1,21 @@
 # GOIL
 
-Goil is the OIL compiler of Trampoline. To compile Goil for you platform go in the corresponding subdirectory:
+Goil is the OIL compiler of Trampoline.
+
+## Build on this machine
+
+From this directory:
+
+    make
+    make install
+
+`make` configures `build/host` with CMake and builds a release `goil` for the current platform. `make install` copies that binary to `~/.local/bin`. Templates are not installed. Set `GOIL_TEMPLATES` to this directory's `templates` folder, or pass `--templates`, before running goil.
+
+`CMakeLists.txt` is that host build. It selects the compiler and flags for the machine running CMake.
+
+## Per-platform Python builds
+
+To compile Goil for a chosen platform with the Python builders, go in the corresponding subdirectory:
 
 * `makefile-macosx` for Mac OS X. Then type `./build.py`;
 * `makefile-unix` for Linux. Then type `./build.py`;
