@@ -7,7 +7,7 @@ Out of scope for the e200 / DEVKIT-MPC5744P item. No StrictDoc changes and no ed
 - [x] Save this plan to plans/avr-uno-blink6-example.md and commit it.
 - [x] Add TIMER1_COMPA to the Uno interrupt source enum.
 - [x] Add blink6.oil and C89-style blink6.c (Timer1 CTC, one task, PORTB masks).
-- [ ] Add the hand-written Makefile: goil, avr-gcc, hex, make flash via avrdude.
+- [x] Add the hand-written Makefile: goil, avr-gcc, hex, make flash via avrdude.
 - [ ] Add CMakeLists.txt with the same sources, hex output, and flash target.
 - [ ] Add the example README and .gitignore.
 - [ ] Build blink6.hex when goil and avr-gcc are installed.
@@ -49,7 +49,7 @@ One task, stack 256 bytes. Six stacks do not fit comfortably in the 2048-byte SR
 - `examples/avr/arduinoUno/blink6/blink6.oil`: `STATUS = STANDARD`, `SYSTEM_CALL = TRUE`, `BUILD = FALSE`, one app mode, counter `blink_counter` with `SOURCE = TIMER1_COMPA`, one alarm, one task `blink6_task`.
 - `examples/avr/arduinoUno/blink6/blink6.c`: `setup()` and `TASK(blink6_task)`. Block comments only. Declarations at the top of each block.
 - `examples/avr/arduinoUno/blink6/Makefile` and `CMakeLists.txt`: both run `goil --target=avr/arduino/uno --templates=../../../../goil/templates/ blink6.oil`, then compile with `avr-gcc` / `avr-g++` (`-mmcu=atmega328p -DF_CPU=16000000UL`). Link product `blink6.elf`. `avr-objcopy -O ihex` writes `blink6.hex`. `flash` depends on the hex file and runs the avrdude line above.
-- Sources linked, matching the Uno Arduino port: generated files under `blink6/` (`tpl_app_config.c`, `tpl_dispatch_table.c`, `tpl_invoque.S`, `tpl_interrupts.c`), the OSEK kernel and task/alarm/interrupt services, `machines/avr/tpl_machine.c`, `avr_switch_context.s`, `tpl_dispatch.S`, and the Arduino core files that port already builds (`main.cpp`, `wiring.c`, `hooks.c`, `wiring_digital.c`, `wiring_analog.c`, `WInterrupts.c`, `WMath.cpp`, `WString.cpp`, `abi.cpp`, `new.cpp`).
+- Sources linked, matching the Uno Arduino port: generated files under `blink6/` (`tpl_app_config.c`, `tpl_dispatch_table.c`, `tpl_invoque.S`, `tpl_interrupts.c`), the OSEK kernel and task/alarm/interrupt/resource services (`tpl_os_resource_kernel.c` is required by the generated dispatch table), `machines/avr/tpl_machine.c`, `avr_switch_context.s`, `tpl_dispatch.S`, and the Arduino core files that port already builds (`main.cpp`, `wiring.c`, `hooks.c`, `wiring_digital.c`, `wiring_analog.c`, `WInterrupts.c`, `WMath.cpp`, `WString.cpp`, `abi.cpp`, `new.cpp`).
 - `blink6.c` flags: `-std=gnu89 -Wall -Wextra -Werror`. Kernel and Arduino files keep the port's existing flags (`-Os -Wall -ffunction-sections -fdata-sections`, C++ as the core already uses). Link with `-Wl,--gc-sections`.
 - `examples/avr/arduinoUno/blink6/README.md`: pin table, external LED wiring for D8-D12 (pin high, resistor, cathode to ground), D13 onboard, `make` / `cmake -S . -B build && cmake --build build`, and `make flash`. Tools: `avr-gcc`, `avr-libc`, `avrdude`, and `goil`. State that this example is not part of the e200 item.
 - `examples/avr/arduinoUno/blink6/.gitignore`: generated `blink6/` directory, `build/`, `*.elf`, `*.hex`, `*.map`, CMake cache files.
