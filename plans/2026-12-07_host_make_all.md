@@ -9,7 +9,7 @@ Add a repository Makefile whose `all` target builds the host tools (goil, GTL, a
 - [x] Add goil/Makefile all, install to ~/.local/bin, and clean; ignore build/host and update goil/README.md
 - [x] Add the GTL host makefile (tracked as goil/galgas-sources/gtl-host.mk; GTL is a submodule)
 - [x] Add an all target to viper/Makefile that builds the existing ALL goal
-- [ ] Add the root Makefile with all, install, clean, and all-examples
+- [x] Add the root Makefile with all, install, clean, and all-examples
 - [ ] Build goil, viper, and GTL, install goil to ~/.local/bin, and run all-examples
 
 ## What is already there
@@ -35,7 +35,7 @@ Add `Makefile` at the repository root. Default goal is `all`. It runs, in order:
 
 `install` delegates to `make -C goil install`. `clean` delegates to the `clean` target in those three directories.
 
-`all-examples` walks only `examples/`. It skips directories named `build` or `.obj`. In a directory that contains `make.py`, it runs `python3 make.py` (that script's default goal is already `all`) and does not also run `make`. In a directory that contains only `Makefile`, `makefile`, or `GNUmakefile`, it runs `$(MAKE) -C` that directory with no goal, so both `all` and `ALL`/`hex` default goals run. It enters every match. If any build returns non-zero, it prints those directories and the root target fails. It does not run goil and does not generate a build.
+`all-examples` walks only `examples/`. The walk is `make/build-existing-examples.py`, run by the root target. It skips directories named `build` or `.obj`. In a directory that contains `make.py`, it runs `python3 make.py` (that script's default goal is already `all`) and does not also run `make`. In a directory that contains only `Makefile`, `makefile`, or `GNUmakefile`, it runs `$(MAKE) -C` that directory with no goal, so both `all` and `ALL`/`hex` default goals run. It enters every match. If any build returns non-zero, it prints those directories and the root target fails. It does not run goil and does not generate a build.
 
 On this tree that enters the four Makefiles above. They need an ARM cross compiler, and the NXT files still point at `/trampoline`. A missing toolchain is a failed example build, not a bug in the walker.
 
