@@ -1,6 +1,6 @@
-# blink6_buttons
+# Blink2_Buttons_CAN
 
-Six LEDs, four buttons, and one CAN status frame on an Arduino Uno (ATmega328P, 16 MHz) through an MCP2515. This example is a Trampoline application. It is not part of the e200 / DEVKIT-MPC5744P item.
+Two LEDs, four buttons, and one CAN status frame on an Arduino Uno (ATmega328P, 16 MHz) through an MCP2515 shield. This example is a Trampoline application. It is not part of the e200 / DEVKIT-MPC5744P item.
 
 ## LEDs
 
@@ -10,14 +10,10 @@ One task runs every 15.625 ms from a Timer1 compare-match alarm. That period is 
 | --- | --- | --- | --- | --- |
 | Digital 8 | PB0 | 32 Hz | 15.625 ms | 15.625 ms |
 | Digital 9 | PB1 | 16 Hz | 31.25 ms | 31.25 ms |
-| Digital 10 | PB2 | 8 Hz | 62.5 ms | 62.5 ms |
-| Digital 11 | PB3 | 4 Hz | 125 ms | 125 ms |
-| Digital 12 | PB4 | 2 Hz | 250 ms | 250 ms |
-| Digital 13 | PB5 | 1 Hz | 500 ms | 500 ms |
 
-Digital 13 is the Uno onboard LED. Digital 8 through 12 need an external LED: pin, series resistor, cathode to ground. The pin sources the LED.
+Digital 8 and 9 need an external LED: pin, series resistor, cathode to ground. The pin sources the LED.
 
-Digital 10 through 13 are also the MCP2515 SPI pins. The LED levels are kept in a shadow and written back after each transfer. Those four pins leave the square wave for the SPI burst, on the order of 100 us, and return to the shadow level. Digital 8 and 9 stay GPIO the whole time. The toggle schedule for all six pins is still one edge per half-period above.
+Digital 10 through 13 are the CAN shield SPI bus. They are not LED outputs. The onboard LED on digital 13 follows SCK while the shield is in use.
 
 ## Buttons
 
@@ -27,16 +23,16 @@ There is no extra debounce. Each 10 ms sample is the value on the bus.
 
 ## CAN
 
-The Uno has no CAN controller. The module is a 5 V MCP2515 with a TJA1050-style transceiver and its own 8 MHz crystal. SPI is mode 0 at 4 MHz, and only while a frame is being loaded. The MCP2515 INT pin is not used.
+The Uno has no CAN controller. The module is a 5 V MCP2515 with a TJA1050-style transceiver and its own 8 MHz crystal. Chip select is digital 10. SPI is mode 0 at 4 MHz and stays enabled. The MCP2515 INT pin is not used.
 
-| Module pin | Uno pin | Port | Also |
-| --- | --- | --- | --- |
-| VCC | 5 V |  |  |
-| GND | GND |  |  |
-| CS | Digital 10 | PB2 | 8 Hz LED |
-| MOSI | Digital 11 | PB3 | 4 Hz LED |
-| MISO | Digital 12 | PB4 | 2 Hz LED |
-| SCK | Digital 13 | PB5 | 1 Hz LED, onboard LED |
+| Module pin | Uno pin | Port |
+| --- | --- | --- |
+| VCC | 5 V |  |
+| GND | GND |  |
+| CS | Digital 10 | PB2 |
+| MOSI | Digital 11 | PB3 |
+| MISO | Digital 12 | PB4 |
+| SCK | Digital 13 | PB5 |
 
 CANH and CANL go to the bus. Put 120 ohm termination at the two ends of the bus. This example does not configure termination.
 
@@ -83,12 +79,12 @@ make flash
 `make flash` runs:
 
 ```sh
-avrdude -c arduino -p m328p -b 115200 -D -P /dev/ttyACM0 -U flash:w:blink6_buttons.hex:i
+avrdude -c arduino -p m328p -b 115200 -D -P /dev/ttyACM0 -U flash:w:Blink2_Buttons_CAN.hex:i
 ```
 
 The port is `make PORT=/dev/ttyUSB0 flash`, or the `AVRDUDE_PORT` environment variable, or `/dev/ttyACM0`.
 
-`make clean` removes the generated OS sources, the objects, and `blink6_buttons.elf` / `blink6_buttons.hex`.
+`make clean` removes the generated OS sources, the objects, and `Blink2_Buttons_CAN.elf` / `Blink2_Buttons_CAN.hex`.
 
 ## CMake
 
@@ -98,6 +94,6 @@ cmake --build build
 cmake --build build --target flash
 ```
 
-The hex file is `build/blink6_buttons.hex`. Pass the port at configure time with `-DPORT=/dev/ttyUSB0`. With the Unix Makefiles generator, `make flash` inside `build` is the same target.
+The hex file is `build/Blink2_Buttons_CAN.hex`. Pass the port at configure time with `-DPORT=/dev/ttyUSB0`. With the Unix Makefiles generator, `make flash` inside `build` is the same target.
 
-`make` writes `blink6_buttons.hex` in this directory and keeps its objects in `build/obj`. CMake writes `build/blink6_buttons.hex`. The two trees can share `build/`.
+`make` writes `Blink2_Buttons_CAN.hex` in this directory and keeps its objects in `build/obj`. CMake writes `build/Blink2_Buttons_CAN.hex`. The two trees can share `build/`.

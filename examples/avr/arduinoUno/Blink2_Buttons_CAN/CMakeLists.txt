@@ -7,7 +7,7 @@ set(CMAKE_CXX_COMPILER avr-g++)
 set(CMAKE_ASM_COMPILER avr-gcc)
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 
-project(blink6_buttons C CXX ASM)
+project(Blink2_Buttons_CAN C CXX ASM)
 
 set(CMAKE_OBJCOPY avr-objcopy)
 set(AVRDUDE avrdude)
@@ -17,8 +17,8 @@ set(F_CPU 16000000UL)
 
 get_filename_component(REPO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." ABSOLUTE)
 set(CORE "${REPO_ROOT}/machines/avr/arduino/cores/arduino")
-set(GEN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/blink6_buttons")
-set(OIL "${CMAKE_CURRENT_SOURCE_DIR}/blink6_buttons.oil")
+set(GEN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Blink2_Buttons_CAN")
+set(OIL "${CMAKE_CURRENT_SOURCE_DIR}/Blink2_Buttons_CAN.oil")
 set(TEMPLATES "${REPO_ROOT}/goil/templates")
 
 set(COMMON_FLAGS
@@ -29,11 +29,11 @@ set(CMAKE_ASM_FLAGS "-mmcu=${MCU} -DF_CPU=${F_CPU} -x assembler-with-cpp")
 
 if(NOT PORT)
     if(DEFINED ENV{AVRDUDE_PORT} AND NOT "$ENV{AVRDUDE_PORT}" STREQUAL "")
-        set(_blink6_buttons_port "$ENV{AVRDUDE_PORT}")
+        set(_Blink2_Buttons_CAN_port "$ENV{AVRDUDE_PORT}")
     else()
-        set(_blink6_buttons_port "/dev/ttyACM0")
+        set(_Blink2_Buttons_CAN_port "/dev/ttyACM0")
     endif()
-    set(PORT "${_blink6_buttons_port}" CACHE STRING "Serial port for avrdude")
+    set(PORT "${_Blink2_Buttons_CAN_port}" CACHE STRING "Serial port for avrdude")
 endif()
 
 find_program(GOIL_PROGRAM goil)
@@ -55,7 +55,7 @@ add_custom_command(
     COMMAND "${CMAKE_COMMAND}" -E touch "${GEN_DIR}/.goil-stamp"
     DEPENDS "${OIL}"
     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
-    COMMENT "goil blink6_buttons.oil"
+    COMMENT "goil Blink2_Buttons_CAN.oil"
     VERBATIM)
 
 set(C_SRCS
@@ -88,19 +88,19 @@ set(ASM_SRCS
     "${REPO_ROOT}/machines/avr/avr_switch_context.s"
     "${REPO_ROOT}/machines/avr/tpl_dispatch.S")
 
-add_executable(blink6_buttons
-    blink6_buttons.c
+add_executable(Blink2_Buttons_CAN
+    Blink2_Buttons_CAN.c
     mcp2515.c
     ${C_SRCS}
     ${CPP_SRCS}
     ${ASM_SRCS}
     ${GEN_SRCS})
 
-set_source_files_properties(blink6_buttons.c mcp2515.c PROPERTIES
+set_source_files_properties(Blink2_Buttons_CAN.c mcp2515.c PROPERTIES
     COMPILE_OPTIONS "-std=gnu89;-Wextra;-Werror")
 set_source_files_properties("${CORE}/WInterrupts.c" PROPERTIES LANGUAGE CXX)
 
-target_include_directories(blink6_buttons PRIVATE
+target_include_directories(Blink2_Buttons_CAN PRIVATE
     "${GEN_DIR}"
     "${REPO_ROOT}/os"
     "${REPO_ROOT}/com"
@@ -110,29 +110,29 @@ target_include_directories(blink6_buttons PRIVATE
     "${CORE}"
     "${REPO_ROOT}/machines/avr/arduino/variants/standard")
 
-target_link_options(blink6_buttons PRIVATE
+target_link_options(Blink2_Buttons_CAN PRIVATE
     "-mmcu=${MCU}"
     "-Wl,--gc-sections"
-    "-Wl,-Map=${CMAKE_BINARY_DIR}/blink6_buttons.map")
-target_link_libraries(blink6_buttons PRIVATE m)
+    "-Wl,-Map=${CMAKE_BINARY_DIR}/Blink2_Buttons_CAN.map")
+target_link_libraries(Blink2_Buttons_CAN PRIVATE m)
 
-set_target_properties(blink6_buttons PROPERTIES
-    OUTPUT_NAME blink6_buttons
+set_target_properties(Blink2_Buttons_CAN PROPERTIES
+    OUTPUT_NAME Blink2_Buttons_CAN
     SUFFIX ".elf")
 
 add_custom_command(
-    OUTPUT "${CMAKE_BINARY_DIR}/blink6_buttons.hex"
-    COMMAND "${CMAKE_OBJCOPY}" -O ihex -R .eeprom "$<TARGET_FILE:blink6_buttons>" "${CMAKE_BINARY_DIR}/blink6_buttons.hex"
-    DEPENDS blink6_buttons
-    COMMENT "blink6_buttons.hex"
+    OUTPUT "${CMAKE_BINARY_DIR}/Blink2_Buttons_CAN.hex"
+    COMMAND "${CMAKE_OBJCOPY}" -O ihex -R .eeprom "$<TARGET_FILE:Blink2_Buttons_CAN>" "${CMAKE_BINARY_DIR}/Blink2_Buttons_CAN.hex"
+    DEPENDS Blink2_Buttons_CAN
+    COMMENT "Blink2_Buttons_CAN.hex"
     VERBATIM)
 
-add_custom_target(hex ALL DEPENDS "${CMAKE_BINARY_DIR}/blink6_buttons.hex")
+add_custom_target(hex ALL DEPENDS "${CMAKE_BINARY_DIR}/Blink2_Buttons_CAN.hex")
 
 add_custom_target(flash
     COMMAND "${AVRDUDE}" -c arduino -p m328p -b 115200 -D -P "${PORT}"
-            -U "flash:w:${CMAKE_BINARY_DIR}/blink6_buttons.hex:i"
-    DEPENDS "${CMAKE_BINARY_DIR}/blink6_buttons.hex"
+            -U "flash:w:${CMAKE_BINARY_DIR}/Blink2_Buttons_CAN.hex:i"
+    DEPENDS "${CMAKE_BINARY_DIR}/Blink2_Buttons_CAN.hex"
     USES_TERMINAL
-    COMMENT "avrdude flash blink6_buttons.hex"
+    COMMENT "avrdude flash Blink2_Buttons_CAN.hex"
     VERBATIM)

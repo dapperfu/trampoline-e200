@@ -1,5 +1,5 @@
-# Arduino Uno blink6_buttons. goil generates the OS configuration.
-# BUILD is false in blink6_buttons.oil, so goil does not replace this file.
+# Arduino Uno Blink2_Buttons_CAN. goil generates the OS configuration.
+# BUILD is false in Blink2_Buttons_CAN.oil, so goil does not replace this file.
 
 EXAMPLE_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 REPO_ROOT := $(abspath $(EXAMPLE_DIR)/../../../..)
@@ -31,7 +31,7 @@ endif
 endif
 
 CORE := $(REPO_ROOT)/machines/avr/arduino/cores/arduino
-GEN_DIR := $(EXAMPLE_DIR)blink6_buttons
+GEN_DIR := $(EXAMPLE_DIR)Blink2_Buttons_CAN
 OBJ_DIR := $(EXAMPLE_DIR)build/obj
 GEN_STAMP := $(GEN_DIR)/.goil-stamp
 
@@ -49,7 +49,7 @@ CFLAGS := -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -Wall -ffunction-sections -fdata-sec
 CXXFLAGS := $(CFLAGS) -std=c++11 -fno-exceptions -fno-rtti
 ASFLAGS := -mmcu=$(MCU) -DF_CPU=$(F_CPU) -x assembler-with-cpp
 APP_CFLAGS := $(CFLAGS) -std=gnu89 -Wextra -Werror
-LDFLAGS := -mmcu=$(MCU) -Wl,--gc-sections -Wl,-Map,$(EXAMPLE_DIR)blink6_buttons.map
+LDFLAGS := -mmcu=$(MCU) -Wl,--gc-sections -Wl,-Map,$(EXAMPLE_DIR)Blink2_Buttons_CAN.map
 
 C_SRCS := \
 	$(REPO_ROOT)/os/tpl_os_kernel.c \
@@ -86,7 +86,7 @@ ASM_SRCS := \
 	$(GEN_DIR)/tpl_invoque.S
 
 APP_SRCS := \
-	$(EXAMPLE_DIR)blink6_buttons.c \
+	$(EXAMPLE_DIR)Blink2_Buttons_CAN.c \
 	$(EXAMPLE_DIR)mcp2515.c
 
 APP_OBJS := $(patsubst %.c,$(OBJ_DIR)/%.o,$(notdir $(APP_SRCS)))
@@ -97,16 +97,16 @@ OBJS := $(APP_OBJS) $(C_OBJS) $(CPP_OBJS) $(ASM_OBJS)
 
 .PHONY: all flash clean
 
-all: $(EXAMPLE_DIR)blink6_buttons.hex
+all: $(EXAMPLE_DIR)Blink2_Buttons_CAN.hex
 
-$(EXAMPLE_DIR)blink6_buttons.hex: $(EXAMPLE_DIR)blink6_buttons.elf
+$(EXAMPLE_DIR)Blink2_Buttons_CAN.hex: $(EXAMPLE_DIR)Blink2_Buttons_CAN.elf
 	$(OBJCOPY) -O ihex -R .eeprom $< $@
 
-$(EXAMPLE_DIR)blink6_buttons.elf: $(OBJS)
+$(EXAMPLE_DIR)Blink2_Buttons_CAN.elf: $(OBJS)
 	$(LD) $(LDFLAGS) -o $@ $(OBJS) -lm
 
-$(GEN_STAMP): $(EXAMPLE_DIR)blink6_buttons.oil
-	cd $(EXAMPLE_DIR) && $(GOIL) --target=$(TARGET_OIL) --templates=$(TEMPLATES) blink6_buttons.oil
+$(GEN_STAMP): $(EXAMPLE_DIR)Blink2_Buttons_CAN.oil
+	cd $(EXAMPLE_DIR) && $(GOIL) --target=$(TARGET_OIL) --templates=$(TEMPLATES) Blink2_Buttons_CAN.oil
 	touch $@
 
 define compile_app
@@ -141,10 +141,10 @@ endef
 
 $(foreach src,$(ASM_SRCS),$(eval $(call compile_asm,$(src))))
 
-flash: $(EXAMPLE_DIR)blink6_buttons.hex
-	$(AVRDUDE) -c arduino -p m328p -b 115200 -D -P $(PORT) -U flash:w:$(EXAMPLE_DIR)blink6_buttons.hex:i
+flash: $(EXAMPLE_DIR)Blink2_Buttons_CAN.hex
+	$(AVRDUDE) -c arduino -p m328p -b 115200 -D -P $(PORT) -U flash:w:$(EXAMPLE_DIR)Blink2_Buttons_CAN.hex:i
 
 clean:
-	rm -rf $(EXAMPLE_DIR)build $(GEN_DIR) $(EXAMPLE_DIR)blink6_buttons.elf $(EXAMPLE_DIR)blink6_buttons.hex $(EXAMPLE_DIR)blink6_buttons.map
+	rm -rf $(EXAMPLE_DIR)build $(GEN_DIR) $(EXAMPLE_DIR)Blink2_Buttons_CAN.elf $(EXAMPLE_DIR)Blink2_Buttons_CAN.hex $(EXAMPLE_DIR)Blink2_Buttons_CAN.map
 
 -include $(OBJ_DIR)/*.d

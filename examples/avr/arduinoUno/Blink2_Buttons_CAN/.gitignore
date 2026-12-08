@@ -1,5 +1,5 @@
 # goil output. The directory name is the OIL file name.
-/blink6_buttons/
+/Blink2_Buttons_CAN/
 
 # make objects, and a CMake build tree when configured with -B build
 /build/

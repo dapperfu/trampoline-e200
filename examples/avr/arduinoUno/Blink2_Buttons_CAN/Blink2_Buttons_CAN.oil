@@ -1,12 +1,13 @@
 /*
- * Six blink6 LEDs, four buttons, and one CAN status frame on an Arduino Uno.
+ * Two LEDs, four buttons, and one CAN status frame on an Arduino Uno.
+ * Digital 8 and 9 blink. Digital 10 through 13 stay with the CAN shield SPI.
  * The Makefile and CMakeLists.txt in this directory run goil, then avr-gcc.
  * BUILD is false so goil does not write those build files.
  */
 
-OIL_VERSION = "2.5" : "blink6_buttons" ;
+OIL_VERSION = "2.5" : "Blink2_Buttons_CAN" ;
 
-CPU blink6_buttons {
+CPU Blink2_Buttons_CAN {
   OS config {
     STATUS = EXTENDED;
     SYSTEM_CALL = TRUE;
@@ -25,7 +26,7 @@ CPU blink6_buttons {
   ALARM blink_alarm {
     COUNTER = tick_counter;
     ACTION = ACTIVATETASK {
-      TASK = blink6_task;
+      TASK = blink2_task;
     };
     AUTOSTART = TRUE {
       ALARMTIME = 25;
@@ -55,7 +56,7 @@ CPU blink6_buttons {
     RESOURCEPROPERTY = STANDARD;
   };
 
-  TASK blink6_task {
+  TASK blink2_task {
     PRIORITY = 2;
     AUTOSTART = FALSE;
     ACTIVATION = 1;

@@ -1,6 +1,8 @@
 # AVR Uno blink6 buttons and CAN
 
-Out of scope for the e200 / DEVKIT-MPC5744P item. No StrictDoc changes and no edits under `examples/ppc`, `reqs/`, `examples/avr/arduinoUno/blink6`, or `examples/avr/arduinoUno/can_heartbeat`. New example only: `examples/avr/arduinoUno/blink6_buttons`.
+Revised: the example is `examples/avr/arduinoUno/Blink2_Buttons_CAN`. Digital 8 blinks at 32 Hz and digital 9 at 16 Hz. Digital 10 through 13 stay the MCP2515 SPI bus. SPI stays enabled after init.
+
+Out of scope for the e200 / DEVKIT-MPC5744P item. No StrictDoc changes and no edits under `examples/ppc`, `reqs/`, `examples/avr/arduinoUno/blink6`, or `examples/avr/arduinoUno/can_heartbeat`.
 
 ## Execution status
 

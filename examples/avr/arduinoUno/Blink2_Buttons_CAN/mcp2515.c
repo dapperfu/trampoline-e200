@@ -3,7 +3,7 @@
  *
  * SPI is mode 0 at 4 MHz on PB3 (MOSI), PB4 (MISO), PB5 (SCK).
  * Chip select is PB2, active low. The INT pin is not used.
- * SPE is set only for the duration of a transfer.
+ * SPE stays set after init. PB0 and PB1 are not part of this bus.
  *
  * 500 kbit/s from the module's 8 MHz oscillator is 8 time quanta of 250 ns
  * (BRP = 0): sync 1, prop 1, phase segment 1 = 3, phase segment 2 = 3.
@@ -55,12 +55,6 @@
 
 #define MCP2515_STD_ID_MAX ((unsigned int)0x7FFU)
 
-/*
- * PB0 through PB5 are the blink6 LEDs. During the reset wait the
- * application cannot restore its shadow, so those pins are driven low.
- */
-#define MCP2515_LED_MASK ((unsigned char)0x3FU)
-
 static unsigned char mcp2515_spi_byte(unsigned char outgoing)
 {
 	unsigned char transfer_done;
@@ -89,6 +83,7 @@ static void mcp2515_cs_high(void)
  * PB2 is chip select and must be an output driven high before SPE is set.
  * Otherwise a low SS pin drops the controller out of master mode.
  * PB3 and PB5 become SPI outputs while SPE is set. PB4 is MISO.
+ * PB0 and PB1 are left as they are.
  */
 static void mcp2515_spi_acquire(void)
 {
@@ -99,17 +94,6 @@ static void mcp2515_spi_acquire(void)
 	PORTB = (unsigned char)(PORTB | (1U << PB2));
 	SPSR = 0U;
 	SPCR = (unsigned char)((1U << SPE) | (1U << MSTR));
-}
-
-static void mcp2515_spi_release(void)
-{
-	SPCR = (unsigned char)(SPCR & (unsigned char)~(1U << SPE));
-}
-
-static void mcp2515_leds_dark(void)
-{
-	DDRB = (unsigned char)(DDRB | MCP2515_LED_MASK);
-	PORTB = (unsigned char)(PORTB & (unsigned char)~MCP2515_LED_MASK);
 }
 
 static unsigned char mcp2515_read_reg(unsigned char addr)
@@ -147,11 +131,10 @@ static void mcp2515_write_reg(unsigned char addr, unsigned char value)
 }
 
 /*
- * Programs pins and SPI, resets the MCP2515, sets 500 kbit/s, and leaves
+ * Programs the SPI pins, resets the MCP2515, sets 500 kbit/s, and leaves
  * the controller in normal mode with one-shot transmit. One-shot clears
  * TXREQ when a frame is not acknowledged, so the next status frame is not
- * stuck behind a retry. SPE is clear on return. Returns 0, or
- * MCP2515_ERR_MODE.
+ * stuck behind a retry. SPE stays set. Returns 0, or MCP2515_ERR_MODE.
  */
 int mcp2515_init(void)
 {
@@ -165,11 +148,8 @@ int mcp2515_init(void)
 	mcp2515_cs_low();
 	mcp2515_spi_byte(MCP2515_CMD_RESET);
 	mcp2515_cs_high();
-	mcp2515_spi_release();
-	mcp2515_leds_dark();
 	_delay_ms(10.0);
 
-	mcp2515_spi_acquire();
 	mcp2515_write_reg(MCP2515_CANCTRL, MCP2515_REQOP_CONFIG);
 	canstat = mcp2515_read_reg(MCP2515_CANSTAT);
 	if ((canstat & MCP2515_OPMOD_MASK) == MCP2515_REQOP_CONFIG) {
@@ -185,34 +165,30 @@ int mcp2515_init(void)
 			status = MCP2515_OK;
 		}
 	}
-	mcp2515_spi_release();
 
 	return status;
 }
 
 /*
  * Loads TXB0 with one standard data frame of 1 byte and requests
- * transmission. Polls TXREQ about 1 ms first. SPE is clear on return.
- * Returns 0, or a negative error code when the buffer stays busy or the
- * arguments are rejected.
+ * transmission. Polls TXREQ about 1 ms first. Returns 0, or a negative
+ * error code when the buffer stays busy or the arguments are rejected.
+ * The caller holds RESOURCE portb so a chip-select update does not tear
+ * a pin 8 or pin 9 write.
  */
 int mcp2515_send_std(unsigned int id, const unsigned char data[8])
 {
 	int status;
-	unsigned char acquired;
 	unsigned char txctrl;
 	unsigned int spins;
 	unsigned char frame[6];
 
 	status = MCP2515_OK;
-	acquired = 0U;
 	if (data == NULL) {
 		status = MCP2515_ERR_PARAM;
 	} else if (id > MCP2515_STD_ID_MAX) {
 		status = MCP2515_ERR_PARAM;
 	} else {
-		mcp2515_spi_acquire();
-		acquired = 1U;
 		txctrl = mcp2515_read_reg(MCP2515_TXB0CTRL);
 		spins = 0U;
 		while (((txctrl & MCP2515_TXREQ) != 0U) &&
@@ -234,9 +210,6 @@ int mcp2515_send_std(unsigned int id, const unsigned char data[8])
 			mcp2515_spi_byte(MCP2515_CMD_RTS_TXB0);
 			mcp2515_cs_high();
 		}
-	}
-	if (acquired != 0U) {
-		mcp2515_spi_release();
 	}
 
 	return status;
