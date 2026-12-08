@@ -8,7 +8,7 @@ Out of scope for the e200 / DEVKIT-MPC5744P item. No StrictDoc changes and no ed
 - [x] Add TIMER1_COMPA to the Uno interrupt source enum.
 - [x] Add blink6.oil and C89-style blink6.c (Timer1 CTC, one task, PORTB masks).
 - [x] Add the hand-written Makefile: goil, avr-gcc, hex, make flash via avrdude.
-- [ ] Add CMakeLists.txt with the same sources, hex output, and flash target.
+- [x] Add CMakeLists.txt with the same sources, hex output, and flash target.
 - [ ] Add the example README and .gitignore.
 - [ ] Build blink6.hex when goil and avr-gcc are installed.
 
