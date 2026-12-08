@@ -1,0 +1,13 @@
+# goil output. The directory name is the OIL file name.
+/blink6/
+
+# make objects, and a CMake build tree when configured with -B build
+/build/
+
+*.elf
+*.hex
+*.map
+
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
