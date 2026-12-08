@@ -56,3 +56,8 @@ clean:
 
 dist-clean: clean
 	@rm -rf $(EXE) build/
+
+all: ALL
+
+.PHONY: all
+
