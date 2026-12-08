@@ -11,7 +11,7 @@ Out of scope for the e200 / DEVKIT-MPC5744P item. No StrictDoc changes and no ed
 - [x] Add button_status.dbc for ID 0x210 with four 1-bit signals and a 10 ms cycle time.
 - [x] Add Makefile, CMakeLists.txt, and .gitignore, linking tpl_os_event_kernel.c.
 - [x] Add the example README with pins, rates, glitch note, DBC, and build/flash.
-- [ ] Build blink6_buttons.hex when goil and avr-gcc are installed. Do not flash.
+- [x] Build blink6_buttons.hex when goil and avr-gcc are installed. Do not flash.
 
 ## Decisions
 
