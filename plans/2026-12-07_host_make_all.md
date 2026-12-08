@@ -6,7 +6,7 @@ Add a repository Makefile whose `all` target builds the host tools (goil, GTL, a
 
 - [x] Save this plan to plans/2026-12-07_host_make_all.md
 - [x] Add goil/CMakeLists.txt that builds the host release binary from file-list.json
-- [ ] Add goil/Makefile all, install to ~/.local/bin, and clean; ignore build/host and update goil/README.md
+- [x] Add goil/Makefile all, install to ~/.local/bin, and clean; ignore build/host and update goil/README.md
 - [ ] Add goil/galgas-sources/GTL/Makefile that runs the current platform build.py
 - [ ] Add an all target to viper/Makefile that builds the existing ALL goal
 - [ ] Add the root Makefile with all, install, clean, and all-examples
