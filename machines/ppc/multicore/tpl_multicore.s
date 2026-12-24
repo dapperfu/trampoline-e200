@@ -78,7 +78,7 @@ TPL_GLOBAL_REF(tpl_get_kernel_lock):
 
   /* r6 : Get the Gates base address */
   e_lis     r6,TPL_HIG(TPL_SEMA4_BASE)
-  e_add16i  r6,TPL_LOW(TPL_SEMA4_BASE)
+  e_add16i  r6,r6,TPL_LOW(TPL_SEMA4_BASE)
 
   /* r5 : Core0 must write 0x1 ; Core1 must write 0x2 => just add 1 to the cpu_id */
   mfspr     r5,spr_PIR
@@ -118,7 +118,7 @@ TPL_GLOBAL_REF(tpl_release_kernel_lock):
 
   /* r6 : Get the Gates base address */
   e_lis     r6,TPL_HIG(TPL_SEMA4_BASE)
-  e_add16i  r6,TPL_LOW(TPL_SEMA4_BASE)
+  e_add16i  r6,r6,TPL_LOW(TPL_SEMA4_BASE)
 
   /* r5 : Write 0 to unlock the gate */
   se_li     r5,0
