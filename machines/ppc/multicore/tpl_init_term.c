@@ -272,9 +272,17 @@ FUNC(void, OS_CODE) tpl_init_machine(void)
   tpl_register_r13 = 0;
   tpl_msr_start_value = 0;
 
+#if !defined(TPL_BOARD_INIT_BY_BSP)
   tpl_init_mode_entry_module();
 
   tpl_rgm_clear();
+#else
+  /* With the board support's startup instead of tpl_boot.s, do here what
+   * tpl_boot.s does before main: set up the kernel stack (the system call
+   * handler switches to it) and the interrupt controller state. */
+  tpl_init_kernel_stack();
+  tpl_init_interrupts();
+#endif
 
   tpl_init_isr_prio();
 
