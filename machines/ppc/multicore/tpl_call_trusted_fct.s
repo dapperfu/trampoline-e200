@@ -95,7 +95,7 @@ TPL_GLOBAL_REF(tpl_call_trusted_function_service):
    * store ExitTrustedFunction as the return address
    */
   e_lis     r12,TPL_HIG(TPL_EXTERN_REF(ExitTrustedFunction))
-  e_add16i  r12,TPL_LOW(TPL_EXTERN_REF(ExitTrustedFunction))
+  e_add16i  r12,r12,TPL_LOW(TPL_EXTERN_REF(ExitTrustedFunction))
   e_stw     r12,PS_LR(r11)
   /*
    * Update the stack pointer
@@ -116,7 +116,7 @@ TPL_GLOBAL_REF(tpl_call_trusted_function_service):
    * a pointer to ExitTrustedFunction() service is put in the saved lr
    */
   e_lis     r11,TPL_HIG(TPL_EXTERN_REF(tpl_trusted_fct_table))
-  e_add16i  r11,TPL_LOW(TPL_EXTERN_REF(tpl_trusted_fct_table))
+  e_add16i  r11,r11,TPL_LOW(TPL_EXTERN_REF(tpl_trusted_fct_table))
   e_slwi    r0,r3,2
   lwzx      r12,r11,r0
   e_stw     r12,KS_SRR0(r1)
