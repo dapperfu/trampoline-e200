@@ -116,5 +116,6 @@ CPU mpc5744p_interrupt {
     PATH = "ppc/mpc5744p";
     CFILE = "tpl_board_vectors.s";
     CFILE = "tpl_stack_check.c";
+    CFILE = "tpl_isr2_entry.c";
   };
 };
