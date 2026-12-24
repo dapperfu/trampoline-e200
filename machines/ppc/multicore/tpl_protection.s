@@ -103,7 +103,7 @@ machine_check_error:
   mfspr     r6,spr_PIR
   se_slwi   r6,2
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_mpu))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_mpu))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_mpu))
   se_add    r5,r6
   se_lwz    r6,0(r5)
 
@@ -141,7 +141,7 @@ machine_check_error:
   se_slwi   r6,2                          /* get core number, and multiply by 4, to get the index of table tpl_kern[] */
 #endif
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_kern))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_kern))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_kern))
 #if WITH_MULTICORE == YES
   se_add    r5,r6
   se_lwz    r5,0(r5)
@@ -183,7 +183,7 @@ machine_check_error:
   mfspr     r6,spr_PIR
   se_slwi   r6,2
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_reentrancy_counter))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_reentrancy_counter))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_reentrancy_counter))
   se_add    r5,r6
   se_lwz    r6,0(r5)     /*  get the value of the counter */
   se_cmpi   r6,1
