@@ -132,7 +132,7 @@ TPL_GLOBAL_REF(tpl_init_mp):
   mfspr     r6,spr_PIR
   se_slwi   r6,2
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_mpu))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_mpu))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_mpu))
   se_add    r5,r6
   se_lwz    r6,0(r5)
 
@@ -148,7 +148,7 @@ TPL_GLOBAL_REF(tpl_init_mp):
    * Load the noall access right in r5
    */
   e_lis     r5,TPL_HIG(noall_rgn_access)
-  e_add16i  r5,TPL_LOW(noall_rgn_access)
+  e_add16i  r5,r5,TPL_LOW(noall_rgn_access)
   /*
    * Store it in the access register or region 0
    */
@@ -165,16 +165,16 @@ TPL_GLOBAL_REF(tpl_init_mp):
    * on API code section
    */
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(__SEG_START_API_CODE_RGN))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(__SEG_START_API_CODE_RGN))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(__SEG_START_API_CODE_RGN))
   e_stw     r5,MPU_RGD1_start(r6)
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(__SEG_END_API_CODE_RGN))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(__SEG_END_API_CODE_RGN))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(__SEG_END_API_CODE_RGN))
   e_stw     r5,MPU_RGD1_end(r6)
   /*
    * Load the noall access right in r5
    */
   e_lis     r5,TPL_HIG(exe_rgn_access)
-  e_add16i  r5,TPL_LOW(exe_rgn_access)
+  e_add16i  r5,r5,TPL_LOW(exe_rgn_access)
   /*
    * Store it in the access register or region 0
    */
@@ -191,16 +191,16 @@ TPL_GLOBAL_REF(tpl_init_mp):
    * on API const section
    */
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(__SEG_START_API_CONST_RGN))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(__SEG_START_API_CONST_RGN))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(__SEG_START_API_CONST_RGN))
   e_stw     r5,MPU_RGD2_start(r6)
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(__SEG_END_API_CONST_RGN))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(__SEG_END_API_CONST_RGN))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(__SEG_END_API_CONST_RGN))
   e_stw     r5,MPU_RGD2_end(r6)
   /*
    * Load the noall access right in r5
    */
   e_lis     r5,TPL_HIG(const_rgn_access)
-  e_add16i  r5,TPL_LOW(const_rgn_access)
+  e_add16i  r5,r5,TPL_LOW(const_rgn_access)
   /*
    * Store it in the access register or region 0
    */
@@ -218,16 +218,16 @@ TPL_GLOBAL_REF(tpl_init_mp):
    * enabled
    */
   e_lis     r5,TPL_HIG(SIU_BASE)
-  e_add16i  r5,TPL_LOW(SIU_BASE)
+  e_add16i  r5,r5,TPL_LOW(SIU_BASE)
   e_stw     r5,MPU_RGD15_start(r6)
   e_lis     r5,TPL_HIG(SIU_END)
-  e_add16i  r5,TPL_LOW(SIU_END)
+  e_add16i  r5,r5,TPL_LOW(SIU_END)
   e_stw     r5,MPU_RGD15_end(r6)
   /*
    * Load the noall access right in r5
    */
   e_lis     r5,TPL_HIG(var_rgn_access)
-  e_add16i  r5,TPL_LOW(var_rgn_access)
+  e_add16i  r5,r5,TPL_LOW(var_rgn_access)
   /*
    * Store it in the access register or region 0
    */
@@ -368,14 +368,14 @@ TPL_GLOBAL_REF(tpl_kernel_mp):
   mfspr     r6,spr_PIR
   se_slwi   r6,2
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_mpu))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_mpu))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_mpu))
   se_add    r5,r6
   se_lwz    r6,0(r5)
   /*
    * Load the kernel mode value
    */
   e_lis     r5,TPL_HIG(kernel_mode)
-  e_add16i  r5,TPL_LOW(kernel_mode)
+  e_add16i  r5,r5,TPL_LOW(kernel_mode)
   /*
    * Disable memory protection
    */
@@ -445,7 +445,7 @@ TPL_GLOBAL_REF(tpl_user_mp):
   mfspr     r6,spr_PIR
   se_slwi   r6,2
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_reentrancy_counter))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_reentrancy_counter))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_reentrancy_counter))
   se_add    r5,r6
   se_lwz    r5,0(r5)   /*  get the value of the counter */
   se_cmpi   r5,0
@@ -462,7 +462,7 @@ TPL_GLOBAL_REF(tpl_user_mp):
  */
 #endif
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_kern))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_kern))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_kern))
 #if WITH_MULTICORE == YES
   se_add    r5,r6
   se_lwz    r6,0(r5)                     /* get core's tpl_kern specific address */
@@ -478,14 +478,14 @@ TPL_GLOBAL_REF(tpl_user_mp):
   mfspr     r6,spr_PIR
   se_slwi   r6,2
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_mpu))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_mpu))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_mpu))
   se_add    r5,r6
   se_lwz    r6,0(r5)
   /*
    *  Load the user mode value
    */
   e_lis     r5,TPL_HIG(user_mode)
-  e_add16i  r5,TPL_LOW(user_mode)
+  e_add16i  r5,r5,TPL_LOW(user_mode)
   /*
    * Enable memory protection
    */
@@ -580,12 +580,12 @@ TPL_GLOBAL_REF(tpl_set_process_mp):
   mfspr     r6,spr_PIR
   se_slwi   r6,2
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_mpu))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_mpu))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_mpu))
   se_add    r5,r6
   se_lwz    r6,0(r5)
   /* get the tpl_mp_table pointer                         */
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_mp_table))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_mp_table))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_mp_table))
   /* tranform the id to an offset                         */
   se_slwi   r3,2
   /* get the pointer to the mp descriptor                 */
@@ -614,7 +614,7 @@ TPL_GLOBAL_REF(tpl_set_process_mp):
   e_stw     r3,MPU_RGD5_end(r6)
   /* set the access rights                                */
   e_lis     r3,TPL_HIG(var_rgn_access)
-  e_add16i  r3,TPL_LOW(var_rgn_access)
+  e_add16i  r3,r3,TPL_LOW(var_rgn_access)
   e_stw     r3,MPU_RGD5_access(r6)
   /* validate the descriptor                              */
   se_li     r3,1
@@ -633,7 +633,7 @@ TPL_GLOBAL_REF(tpl_set_process_mp):
   e_stw     r3,MPU_RGD6_end(r6)
   /* set the access rights                                */
   e_lis     r3,TPL_HIG(stack_rgn_access)
-  e_add16i  r3,TPL_LOW(stack_rgn_access)
+  e_add16i  r3,r3,TPL_LOW(stack_rgn_access)
   e_stw     r3,MPU_RGD6_access(r6)
   /* validate the descriptor                              */
   se_li     r3,1
@@ -654,7 +654,7 @@ TPL_GLOBAL_REF(tpl_set_process_mp):
   e_stw     r3,MPU_RGD7_end(r6)
   /* set the access rights                                */
   e_lis     r3,TPL_HIG(var_rgn_access)
-  e_add16i  r3,TPL_LOW(var_rgn_access)
+  e_add16i  r3,r3,TPL_LOW(var_rgn_access)
   e_stw     r3,MPU_RGD7_access(r6)
   /* validate the descriptor                              */
   se_li     r3,1
