@@ -72,7 +72,7 @@ TPL_GLOBAL_REF(tpl_init_dec):
 
   /* load dec and decar register with value correcponding to tick period */
   e_lis     r11,TPL_HIG(TPL_EXTERN_REF(tpl_dec_init_value))
-  e_add16i  r11,TPL_LOW(TPL_EXTERN_REF(tpl_dec_init_value))
+  e_add16i  r11,r11,TPL_LOW(TPL_EXTERN_REF(tpl_dec_init_value))
   e_lwz     r11,0(r11)
   mtspr     spr_DEC, r11
   mtspr     spr_DECAR, r11
@@ -133,7 +133,7 @@ tpl_dec_handler:
   mfspr       r6,spr_PIR        /* get the core number, *4 to have the index in table of uint32 */
   se_slwi     r6,2
   e_lis       r5,TPL_HIG(TPL_EXTERN_REF(tpl_current_date))
-  e_add16i    r5,TPL_LOW(TPL_EXTERN_REF(tpl_current_date))
+  e_add16i    r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_current_date))
   se_add      r5,r6
   e_lwz       r6,0(r5)
   e_addi      r6,r6,1
@@ -144,7 +144,7 @@ tpl_dec_handler:
   se_slwi     r6,2
 #endif
   e_lis       r5,TPL_HIG(TPL_EXTERN_REF(tpl_kern))
-  e_add16i    r5,TPL_LOW(TPL_EXTERN_REF(tpl_kern))
+  e_add16i    r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_kern))
 #if WITH_MULTICORE == YES
   se_add      r5,r6
   e_lwz       r5,0(r5)
@@ -179,7 +179,7 @@ tpl_dec_handler:
   mfspr       r6,spr_PIR
   se_slwi     r6,2
   e_lis       r5,TPL_HIG(TPL_EXTERN_REF(tpl_dec_table))
-  e_add16i    r5,TPL_LOW(TPL_EXTERN_REF(tpl_dec_table))
+  e_add16i    r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_dec_table))
   lwzx        r5,r5,r6
   mtlr        r5
   se_blrl
@@ -213,7 +213,7 @@ tpl_dec_handler:
   mfspr     r6,spr_PIR
   se_slwi   r6,2
   e_lis     r5,TPL_HIG(TPL_EXTERN_REF(tpl_reentrancy_counter))
-  e_add16i  r5,TPL_LOW(TPL_EXTERN_REF(tpl_reentrancy_counter))
+  e_add16i  r5,r5,TPL_LOW(TPL_EXTERN_REF(tpl_reentrancy_counter))
   se_add    r5,r6
   se_lwz    r6,0(r5)     /*  get the value of the counter */
   se_cmpi   r6,1
